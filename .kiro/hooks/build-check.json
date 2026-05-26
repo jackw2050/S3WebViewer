@@ -1,0 +1,13 @@
+{
+  "name": "Build Check on Component Save",
+  "version": "1.0.0",
+  "description": "Run a Vite build check after saving Vue components to catch compile errors early",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.vue", "src/main.js", "vite.config.js"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run build -- --mode development 2>&1 | tail -20"
+  }
+}

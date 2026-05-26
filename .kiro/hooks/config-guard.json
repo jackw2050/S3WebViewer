@@ -1,0 +1,13 @@
+{
+  "name": "Config File Guard",
+  "version": "1.0.0",
+  "description": "Warn if config.js (which contains bucket name and region) is about to be written — it should not be committed to git",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["write"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Before writing any file, check if the target path includes 'public/config.js'. If it does, remind the user that config.js contains sensitive bucket configuration and must NOT be committed to git. Verify it is listed in .gitignore. If the file is config.example.js, that is safe to write."
+  }
+}

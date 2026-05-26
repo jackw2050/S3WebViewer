@@ -1,0 +1,13 @@
+{
+  "name": "Lint on Save",
+  "version": "1.0.0",
+  "description": "Run ESLint on Vue and JS files whenever they are saved",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.vue", "src/**/*.js"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run lint"
+  }
+}

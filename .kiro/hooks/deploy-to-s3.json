@@ -1,0 +1,12 @@
+{
+  "name": "Deploy to S3",
+  "version": "1.0.0",
+  "description": "Manually triggered hook to build and deploy the app to the S3 hosting bucket",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The user wants to deploy the S3 Web Viewer app. Run the following steps in order: 1) Run 'npm run build' to create the production build. 2) Check that public/config.js exists and has a valid bucketName and region. 3) Ask the user to confirm the hosting bucket name if not already known. 4) Run 'aws s3 sync dist/ s3://<hosting-bucket>/ --delete' with the correct bucket name. 5) Report the S3 static website URL when done."
+  }
+}

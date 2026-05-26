@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+# Runtime config — contains bucket name and region, do not commit
+public/config.js
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
